@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  # Service MongoDB
+  mongodb:
+    # Sử dụng image MongoDB phiên bản mới nhất
+    image: mongo:latest
+    # Đặt tên container là student-mongo
+    container_name: student-mongo
+    # Map cổng 27017 của container với cổng 27017 của host
+    ports:
+      - "27017:27017"
+    # Mount volume để lưu trữ dữ liệu bền vững
+    # Dữ liệu MongoDB sẽ được lưu trong thư mục ./mongodbdata trên máy host
+    volumes:
+      - ./mongodbdata:/data/db
+    # Thiết lập restart policy - tự động khởi động lại nếu container dừng
+    restart: unless-stopped
